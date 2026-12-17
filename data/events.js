@@ -21,16 +21,16 @@ window.EVENTS = [
     kind: "Open Day",
     featured: true,                       // shown as the banner on the home page
     countdown: true,
-    start: "2026-12-25T10:00:00+05:30",
-    end: "2026-12-25T13:00:00+05:30",
-    dateLabel: "Friday, 25 December 2026",
+    start: "2027-01-09T10:00:00+05:30",
+    end: "2027-01-09T13:00:00+05:30",
+    dateLabel: "Saturday, 9 January 2027",
     timeLabel: "10:00 AM onwards",
     venue: "Coforge Data & AI Lab, First Floor, TLC Building, IIT (BHU) Varanasi",
     venueShort: "Coforge Data & AI Lab, IIT (BHU)",
     audience: "Open to everyone",
     fee: "Free entry",
     summary: "Visit the lab to explore AI, experience innovation and connect with research at the Coforge Data & AI Lab. New this year: a Research Abstract Competition with poster presentations.",
-    tribute: "Held on the birth anniversary of Mahamana Pandit Madan Mohan Malaviya, Founder of BHU.",
+    tribute: "In memory of Mahamana Pandit Madan Mohan Malaviya, Founder of BHU.",
     poster: "assets/img/events/open-day-2026-poster.jpg",
     cover: "assets/img/lab_hero.jpg",
     register: {
@@ -66,10 +66,10 @@ window.EVENTS = [
       text: "Submit a short research abstract. Ten entries will be invited to present a poster in person at Open Day, and the best three teams win a paid summer research internship.",
       timeline: [
         { date: "2026-12-01", title: "Registration opens", text: "Topics announced" },
-        { date: "2026-12-10", title: "Abstract deadline",  text: "Submit your abstract" },
-        { date: "2026-12-15", title: "Results announced",  text: "10 invited to present" },
-        { date: "2026-12-21", title: "Poster deadline",    text: "Submit your poster" },
-        { date: "2026-12-25", title: "Poster presentation", text: "In person at Open Day" }
+        { date: "2026-12-30", title: "Abstract deadline",  text: "Submit your abstract" },
+        { date: "2027-01-02", title: "Results announced",  text: "10 invited to present" },
+        { date: "2027-01-05", title: "Poster deadline",    text: "Submit your poster" },
+        { date: "2027-01-09", title: "Poster presentation", text: "In person at Open Day" }
       ],
       prize: { headline: "Top 3 teams win a paid summer research internship", text: "Plus exciting prizes for participants." }
     },
@@ -78,7 +78,7 @@ window.EVENTS = [
       { q: "Who can attend?", a: "Everyone is welcome: school and college students, researchers, teachers, parents and anyone interested in AI." },
       { q: "Do I need to register?", a: "Yes, please register using the form so we can plan the visit. You can also scan the QR code on the poster." },
       { q: "Who can enter the Research Abstract Competition, and on what topics?", a: "Eligibility, team size and the list of topics are given on the registration form." },
-      { q: "What happens after I submit an abstract?", a: "Results are announced on 15 December. Ten entries are invited to send a poster by 21 December and present it in person on 25 December." },
+      { q: "What happens after I submit an abstract?", a: "Results are announced on 2 January. Ten entries are invited to send a poster by 5 January and present it in person on 9 January." },
       { q: "Where exactly is the lab?", a: "First Floor, TLC Building, IIT (BHU) Varanasi. See the Contact page for a map." },
       { q: "Whom do I contact with questions?", a: "Email manager.ailab@itbhu.ac.in." }
     ],
@@ -92,7 +92,7 @@ window.EVENTS = [
         date: "2026-12-01",
         tag: "Announcement",
         title: "Registration is open for Open Day 2026",
-        body: "<p>Registration for Open Day 2026 and the new <b>Research Abstract Competition</b> is now open, and the competition topics are listed on the form.</p><p>Abstracts are due on <b>10 December</b>. Ten entries will be invited to present a poster at Open Day on 25 December, and the top three teams win a paid summer research internship.</p>",
+        body: "<p>Registration for Open Day 2026 and the new <b>Research Abstract Competition</b> is now open, and the competition topics are listed on the form.</p><p>Abstracts are due on <b>30 December</b>. Ten entries will be invited to present a poster at Open Day on 9 January, and the top three teams win a paid summer research internship.</p>",
         link: { label: "Register", href: "https://docs.google.com/forms/d/e/1FAIpQLSe1VT3SKCvS0FY0TP609CyaeYnCw9XdT6udKKgQtEdq7e5PFg/viewform" }
       },
       {
@@ -226,6 +226,6 @@ window.MILESTONES = [
   { date: "", title: "High-tech lab space established", text: "GPU workstations, cloud support and a collaborative workspace on the first floor of the TLC Building." },
   { date: "", title: "Funded research projects", text: "Four Coforge-funded research projects begin, led by IIT (BHU) faculty." },
   { date: "", title: "Certification courses launched", text: "AI for Programmers, Essential Math for Data Science and AI for Data Science." },
-  { date: "2026-12-25", title: "Open Day 2026", text: "The lab's first Open Day, with a Research Abstract Competition.", link: "events/open-day-2026/index.html" },
+  { date: "2027-01-09", title: "Open Day 2026", text: "The lab's first Open Day, with a Research Abstract Competition.", link: "events/open-day-2026/index.html" },
   { date: "2027-01", title: "AI Hackathon finale (planned)", text: "Top five teams present their solutions.", link: "events/hackathon-2027/index.html", future: true }
 ];
