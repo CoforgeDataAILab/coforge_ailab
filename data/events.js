@@ -111,9 +111,10 @@ window.EVENTS = [
     id: "school-open-day-2026",
     title: "AI Lab Open Day for School Students",
     kind: "Outreach",
-    start: "",                                  // date not fixed yet
-    dateLabel: "December 2026 · date to be announced",
-    timeLabel: "To be announced",
+    start: "2026-12-14T10:00:00+05:30",
+    end: "2026-12-14T13:00:00+05:30",
+    dateLabel: "Monday, 14 December 2026",
+    timeLabel: "10:00 AM onwards",
     venue: "Coforge Data & AI Lab, IIT (BHU) Varanasi",
     venueShort: "IIT (BHU) Varanasi",
     audience: "School students and teachers",
@@ -141,8 +142,8 @@ window.EVENTS = [
       ]
     },
     faq: [
-      { q: "When is it?", a: "In December 2026. The exact date will be announced on this page." },
-      { q: "How can my school take part?", a: "Teachers can write to manager.ailab@itbhu.ac.in to be added to the notification list." }
+      { q: "When was it held?", a: "Monday, 14 December 2026, from 10:00 AM onwards." },
+      { q: "How can my school take part in future sessions?", a: "Teachers can write to manager.ailab@itbhu.ac.in to be added to the notification list." }
     ],
     downloads: [
       { label: "Download poster", href: "assets/img/events/school-open-day-poster.jpg" }
