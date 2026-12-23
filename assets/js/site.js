@@ -24,11 +24,11 @@
     poster: "assets/img/events/open-day-2026-poster.png",
     // Announcement bar shown on every page. Set to null to hide it.
     announce: {
-      text: "Open Day 2026 · Fri 25 Dec · Research Abstract Competition registration is open",
-      short: "Open Day · 25 Dec · Registration open",
+      text: "Open Day 2026 · Sat 9 Jan · Research Abstract Competition registration is open",
+      short: "Open Day · 9 Jan · Registration open",
       linkText: "Details",
       href: "events/open-day-2026/index.html",
-      until: "2026-12-25T23:59:00+05:30"
+      until: "2027-01-09T23:59:00+05:30"
     }
   };
 
