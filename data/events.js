@@ -85,7 +85,9 @@ window.EVENTS = [
     downloads: [
       { label: "Download poster (PNG)", href: "assets/img/events/open-day-2026-poster.png" }
     ],
-    gallery: [],
+    gallery: [
+      
+    ],
     posts: [
       {
         id: "registration-open",
@@ -147,6 +149,11 @@ window.EVENTS = [
     ],
     downloads: [
       { label: "Download poster", href: "assets/img/events/school-open-day-poster.jpg" }
+    ],
+    gallery: [
+      { src: "events/school-open-day-2026/group.jpeg", caption: "Group photo" },
+      { src: "events/school-open-day-2026/prize.jpeg", caption: "Prize distribution" },
+      { src: "events/school-open-day-2026/group1.jpeg", caption: "Group photo" }
     ],
     posts: [
       {
