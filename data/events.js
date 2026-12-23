@@ -113,7 +113,7 @@ window.EVENTS = [
     kind: "Outreach",
     start: "2026-12-14T10:00:00+05:30",
     end: "2026-12-14T13:00:00+05:30",
-    dateLabel: "Monday, 14 December 2026",
+    dateLabel: "Tuesday, 14 December 2026",
     timeLabel: "10:00 AM onwards",
     venue: "Coforge Data & AI Lab, IIT (BHU) Varanasi",
     venueShort: "IIT (BHU) Varanasi",
@@ -142,7 +142,7 @@ window.EVENTS = [
       ]
     },
     faq: [
-      { q: "When was it held?", a: "Monday, 14 December 2026, from 10:00 AM onwards." },
+      { q: "When was it held?", a: "Tuesday, 14 December 2026, from 10:00 AM onwards." },
       { q: "How can my school take part in future sessions?", a: "Teachers can write to manager.ailab@itbhu.ac.in to be added to the notification list." }
     ],
     downloads: [
