@@ -113,13 +113,8 @@ window.EVENTS = [
     kind: "Outreach",
     start: "2026-12-14T10:00:00+05:30",
     end: "2026-12-14T13:00:00+05:30",
-<<<<<<< HEAD
-    dateLabel: " 14 December 2026 ",
-    timeLabel: "10:00 AM to 1:00 PM",
-=======
     dateLabel: "Monday, 14 December 2026",
     timeLabel: "10:00 AM onwards",
->>>>>>> f8e7263ae2f7ed5da7fbf8dfa42737d976d158d0
     venue: "Coforge Data & AI Lab, IIT (BHU) Varanasi",
     venueShort: "IIT (BHU) Varanasi",
     audience: "School students and teachers",
