@@ -180,7 +180,30 @@ window.EVENTS = [
           "events/school-open-day-2026/prize/prize-23.jpg",
           "events/school-open-day-2026/prize/prize-24.jpg"
         ] },
-      { src: "events/school-open-day-2026/group1.jpeg", caption: "With the lab team" }
+      { src: "events/school-open-day-2026/group1.jpeg", caption: "With the lab team",
+        photos: [
+          "events/school-open-day-2026/labteam/lab-01.jpg",
+          "events/school-open-day-2026/labteam/lab-02.jpg",
+          "events/school-open-day-2026/labteam/lab-03.jpg",
+          "events/school-open-day-2026/labteam/lab-04.jpg",
+          "events/school-open-day-2026/labteam/lab-05.jpg",
+          "events/school-open-day-2026/labteam/lab-06.jpg",
+          "events/school-open-day-2026/labteam/lab-07.jpg",
+          "events/school-open-day-2026/labteam/lab-08.jpg",
+          "events/school-open-day-2026/labteam/lab-09.jpg",
+          "events/school-open-day-2026/labteam/lab-10.jpg",
+          "events/school-open-day-2026/labteam/lab-11.jpg",
+          "events/school-open-day-2026/labteam/lab-12.jpg",
+          "events/school-open-day-2026/labteam/lab-13.jpg",
+          "events/school-open-day-2026/labteam/lab-14.jpg",
+          "events/school-open-day-2026/labteam/lab-15.jpg",
+          "events/school-open-day-2026/labteam/lab-16.jpg",
+          "events/school-open-day-2026/labteam/lab-17.jpg",
+          "events/school-open-day-2026/labteam/lab-18.jpg",
+          "events/school-open-day-2026/labteam/lab-19.jpg",
+          "events/school-open-day-2026/labteam/lab-20.jpg",
+          "events/school-open-day-2026/labteam/lab-21.jpg"
+        ] }
     ],
     posts: [
       {
