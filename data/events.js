@@ -180,9 +180,8 @@ window.EVENTS = [
           "events/school-open-day-2026/prize/prize-23.jpg",
           "events/school-open-day-2026/prize/prize-24.jpg"
         ] },
-      { src: "events/school-open-day-2026/group1.jpeg", caption: "With the lab team",
+      { src: "events/school-open-day-2026/labteam/lab-01.jpg", caption: "With the lab team",
         photos: [
-          "events/school-open-day-2026/labteam/lab-01.jpg",
           "events/school-open-day-2026/labteam/lab-02.jpg",
           "events/school-open-day-2026/labteam/lab-03.jpg",
           "events/school-open-day-2026/labteam/lab-04.jpg",
