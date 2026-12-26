@@ -201,7 +201,8 @@ window.EVENTS = [
           "events/school-open-day-2026/labteam/lab-18.jpg",
           "events/school-open-day-2026/labteam/lab-19.jpg",
           "events/school-open-day-2026/labteam/lab-20.jpg",
-          "events/school-open-day-2026/labteam/lab-21.jpg"
+          "events/school-open-day-2026/labteam/lab-21.jpg",
+          "events/school-open-day-2026/labteam/lab-22.jpg"
         ] }
     ],
     posts: [
