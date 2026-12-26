@@ -152,8 +152,9 @@ window.EVENTS = [
     ],
     gallery: [
       { src: "events/school-open-day-2026/group.jpeg", caption: "Group photo" },
-      { src: "events/school-open-day-2026/prize.jpeg", caption: "Prize distribution",
+      { src: "events/school-open-day-2026/prize/prize-25.jpg", caption: "Prize distribution",
         slides: [                                // extra photos: shown as a slider in this card
+          "events/school-open-day-2026/prize.jpeg",
           "events/school-open-day-2026/prize/prize-01.jpg",
           "events/school-open-day-2026/prize/prize-02.jpg",
           "events/school-open-day-2026/prize/prize-03.jpg",
@@ -177,8 +178,7 @@ window.EVENTS = [
           "events/school-open-day-2026/prize/prize-21.jpg",
           "events/school-open-day-2026/prize/prize-22.jpg",
           "events/school-open-day-2026/prize/prize-23.jpg",
-          "events/school-open-day-2026/prize/prize-24.jpg",
-          "events/school-open-day-2026/prize/prize-25.jpg"
+          "events/school-open-day-2026/prize/prize-24.jpg"
         ] },
       { src: "events/school-open-day-2026/group1.jpeg", caption: "With the lab team" }
     ],
