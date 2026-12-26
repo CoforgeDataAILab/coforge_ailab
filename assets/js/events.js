@@ -43,7 +43,6 @@
     var urls = JSON.parse(fig.getAttribute("data-slider")), n = urls.length;
     var i = (+fig.getAttribute("data-i") + dir + n) % n, img = fig.querySelector("img");
     fig.setAttribute("data-i", i);
-    fig._last = Date.now();
     img.classList.add("sl-fade");
     img.onload = function () { img.classList.remove("sl-fade"); };
     img.src = urls[i];
@@ -68,21 +67,6 @@
       if (fig && Math.abs(dx) > 40) slide(fig, dx < 0 ? 1 : -1);
     });
 
-    // Auto-play: next photo every few seconds, but hold while the visitor hovers,
-    // uses the keyboard on it, has the photo zoomed, or can't see it. Off for reduced motion.
-    var EVERY = 4000, figs = [].slice.call(document.querySelectorAll("[data-slider]"));
-    if (!figs.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (en) {
-      en.forEach(function (x) { x.target._seen = x.isIntersecting; });
-    }, { threshold: 0.4 }) : null;
-    figs.forEach(function (f) { f._last = Date.now(); f._seen = !io; if (io) io.observe(f); });
-    setInterval(function () {
-      if (document.hidden || document.querySelector(".lightbox.open")) return;
-      figs.forEach(function (f) {
-        if (!f._seen || f.matches(":hover") || f.matches(":focus-visible") || f.querySelector(":focus-visible")) { f._last = Date.now(); return; }
-        if (Date.now() - f._last >= EVERY) slide(f, 1);
-      });
-    }, 500);
   }
 
   /* ---------- countdown ---------- */
