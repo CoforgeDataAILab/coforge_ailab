@@ -151,7 +151,12 @@ window.EVENTS = [
       { label: "Download poster", href: "assets/img/events/school-open-day-poster.jpg" }
     ],
     gallery: [
-      { src: "events/school-open-day-2026/group.jpeg", caption: "Group photo" },
+      { src: "events/school-open-day-2026/group.jpeg", caption: "Group photo",
+        photos: [
+          "events/school-open-day-2026/group/group-01.jpg",
+          "events/school-open-day-2026/group/group-02.jpg",
+          "events/school-open-day-2026/group/group-03.jpg"
+        ] },
       { src: "events/school-open-day-2026/prize/prize-25.jpg", caption: "Prize distribution",
         photos: [                                // more photos: the card becomes an album
           "events/school-open-day-2026/prize.jpeg",
