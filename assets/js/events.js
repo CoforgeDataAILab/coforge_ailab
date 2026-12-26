@@ -26,6 +26,48 @@
   function pageUrl(e) { return U("events/" + e.id + "/index.html"); }
   function find(id) { for (var i = 0; i < EV.length; i++) if (EV[i].id === id) return EV[i]; return null; }
 
+  /* ---------- gallery ---------- */
+  // A gallery item with a `slides` list becomes a slider: arrows, counter, swipe and arrow keys.
+  var CHEV = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  function galleryItemHTML(g) {
+    var cap = g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "";
+    if (!g.slides || !g.slides.length) return '<figure><img src="' + U(g.src) + '" alt="' + esc(g.caption || "") + '" loading="lazy" data-zoom>' + cap + "</figure>";
+    var urls = [g.src].concat(g.slides).map(U);
+    return '<figure class="slider" data-slider="' + esc(JSON.stringify(urls)) + '" data-i="0" tabindex="0" aria-roledescription="carousel" aria-label="' + esc(g.caption || "Photos") + '">' +
+      '<div class="slide-frame"><img src="' + urls[0] + '" alt="' + esc(g.caption || "") + '" loading="lazy" data-zoom>' +
+      '<button type="button" class="sl-btn prev" data-sl="-1" aria-label="Previous photo">' + CHEV + "</button>" +
+      '<button type="button" class="sl-btn next" data-sl="1" aria-label="Next photo">' + CHEV + "</button>" +
+      '<span class="sl-count" aria-live="polite">1 / ' + urls.length + "</span></div>" + cap + "</figure>";
+  }
+  function slide(fig, dir) {
+    var urls = JSON.parse(fig.getAttribute("data-slider")), n = urls.length;
+    var i = (+fig.getAttribute("data-i") + dir + n) % n, img = fig.querySelector("img");
+    fig.setAttribute("data-i", i);
+    img.classList.add("sl-fade");
+    img.onload = function () { img.classList.remove("sl-fade"); };
+    img.src = urls[i];
+    fig.querySelector(".sl-count").textContent = (i + 1) + " / " + n;
+    new Image().src = urls[(i + dir + n) % n]; // warm the next one
+  }
+  function initSliders() {
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-sl]"); if (!b) return;
+      slide(b.closest("[data-slider]"), +b.getAttribute("data-sl"));
+    });
+    document.addEventListener("keydown", function (ev) {
+      var fig = ev.target.closest && ev.target.closest("[data-slider]"); if (!fig) return;
+      if (ev.key === "ArrowRight" || ev.key === "ArrowDown") { ev.preventDefault(); slide(fig, 1); }
+      else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") { ev.preventDefault(); slide(fig, -1); }
+    });
+    var x0 = null;
+    document.addEventListener("touchstart", function (ev) { x0 = ev.target.closest("[data-slider]") ? ev.touches[0].clientX : null; }, { passive: true });
+    document.addEventListener("touchend", function (ev) {
+      if (x0 === null) return;
+      var dx = ev.changedTouches[0].clientX - x0, fig = ev.target.closest("[data-slider]"); x0 = null;
+      if (fig && Math.abs(dx) > 40) slide(fig, dx < 0 ? 1 : -1);
+    });
+  }
+
   /* ---------- countdown ---------- */
   function countdownHTML(e) {
     if (!e.countdown || !e.start || status(e).key !== "upcoming") return "";
@@ -163,7 +205,7 @@
     if (e.gallery && e.gallery.length) {
       nav.push(["gallery", "Gallery"]);
       sec.push('<section class="ev-section" id="gallery"><div class="wrap"><span class="label">gallery</span><h2>Photos</h2><div class="gallery">' +
-        e.gallery.map(function (g) { return '<figure><img src="' + U(g.src) + '" alt="' + esc(g.caption || "") + '" loading="lazy" data-zoom>' + (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>"; }).join("") + "</div></div></section>");
+        e.gallery.map(galleryItemHTML).join("") + "</div></div></section>");
     }
 
     if (e.faq && e.faq.length) {
@@ -252,6 +294,7 @@
   if (hub) renderHub(hub);
   renderHome();
   tickCountdowns();
+  initSliders();
 
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-copy]"); if (!b) return;
