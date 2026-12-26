@@ -153,7 +153,7 @@ window.EVENTS = [
     gallery: [
       { src: "events/school-open-day-2026/group.jpeg", caption: "Group photo" },
       { src: "events/school-open-day-2026/prize.jpeg", caption: "Prize distribution" },
-      { src: "events/school-open-day-2026/group1.jpeg", caption: "Group photo" }
+      { src: "events/school-open-day-2026/group1.jpeg", caption: "With the lab team" }
     ],
     posts: [
       {
