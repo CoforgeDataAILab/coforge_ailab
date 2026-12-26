@@ -153,7 +153,7 @@ window.EVENTS = [
     gallery: [
       { src: "events/school-open-day-2026/group.jpeg", caption: "Group photo" },
       { src: "events/school-open-day-2026/prize/prize-25.jpg", caption: "Prize distribution",
-        slides: [                                // extra photos: shown as a slider in this card
+        photos: [                                // more photos: the card becomes an album
           "events/school-open-day-2026/prize.jpeg",
           "events/school-open-day-2026/prize/prize-01.jpg",
           "events/school-open-day-2026/prize/prize-02.jpg",

@@ -27,46 +27,83 @@
   function find(id) { for (var i = 0; i < EV.length; i++) if (EV[i].id === id) return EV[i]; return null; }
 
   /* ---------- gallery ---------- */
-  // A gallery item with a `slides` list becomes a slider: arrows, counter, swipe and arrow keys.
-  var CHEV = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  // A gallery item with a `photos` list becomes an album card: a still cover with a
+  // photo count. Clicking it opens a full-screen viewer for the whole album.
+  var CHEV = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  var STACK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="14" height="14" rx="2"/><path d="M3 17V5a2 2 0 0 1 2-2h12"/></svg>';
+  var CLOSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   function galleryItemHTML(g) {
     var cap = g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "";
-    if (!g.slides || !g.slides.length) return '<figure><img src="' + U(g.src) + '" alt="' + esc(g.caption || "") + '" loading="lazy" data-zoom>' + cap + "</figure>";
-    var urls = [g.src].concat(g.slides).map(U);
-    return '<figure class="slider" data-slider="' + esc(JSON.stringify(urls)) + '" data-i="0" tabindex="0" aria-roledescription="carousel" aria-label="' + esc(g.caption || "Photos") + '">' +
-      '<div class="slide-frame"><img src="' + urls[0] + '" alt="' + esc(g.caption || "") + '" loading="lazy" data-zoom>' +
-      '<button type="button" class="sl-btn prev" data-sl="-1" aria-label="Previous photo">' + CHEV + "</button>" +
-      '<button type="button" class="sl-btn next" data-sl="1" aria-label="Next photo">' + CHEV + "</button>" +
-      '<span class="sl-count" aria-live="polite">1 / ' + urls.length + "</span></div>" + cap + "</figure>";
+    var more = g.photos || g.slides;
+    if (!more || !more.length) return '<figure><img src="' + U(g.src) + '" alt="' + esc(g.caption || "") + '" loading="lazy" data-zoom>' + cap + "</figure>";
+    var urls = [g.src].concat(more).map(U), title = g.caption || "Photos";
+    return '<figure class="album"><button type="button" class="album-open" data-album="' + esc(JSON.stringify(urls)) + '" data-title="' + esc(title) + '" aria-label="Open album: ' + esc(title) + ", " + urls.length + ' photos">' +
+      '<img src="' + urls[0] + '" alt="" loading="lazy"><span class="album-badge">' + STACK + urls.length + " photos</span></button>" + cap + "</figure>";
   }
-  function slide(fig, dir) {
-    var urls = JSON.parse(fig.getAttribute("data-slider")), n = urls.length;
-    var i = (+fig.getAttribute("data-i") + dir + n) % n, img = fig.querySelector("img");
-    fig.setAttribute("data-i", i);
-    img.classList.add("sl-fade");
-    img.onload = function () { img.classList.remove("sl-fade"); };
-    img.src = urls[i];
-    fig.querySelector(".sl-count").textContent = (i + 1) + " / " + n;
-    new Image().src = urls[(i + dir + n) % n]; // warm the next one
-  }
-  function initSliders() {
-    document.addEventListener("click", function (ev) {
-      var b = ev.target.closest("[data-sl]"); if (!b) return;
-      slide(b.closest("[data-slider]"), +b.getAttribute("data-sl"));
-    });
-    document.addEventListener("keydown", function (ev) {
-      var fig = ev.target.closest && ev.target.closest("[data-slider]"); if (!fig) return;
-      if (ev.key === "ArrowRight" || ev.key === "ArrowDown") { ev.preventDefault(); slide(fig, 1); }
-      else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") { ev.preventDefault(); slide(fig, -1); }
-    });
-    var x0 = null;
-    document.addEventListener("touchstart", function (ev) { x0 = ev.target.closest("[data-slider]") ? ev.touches[0].clientX : null; }, { passive: true });
-    document.addEventListener("touchend", function (ev) {
-      if (x0 === null) return;
-      var dx = ev.changedTouches[0].clientX - x0, fig = ev.target.closest("[data-slider]"); x0 = null;
-      if (fig && Math.abs(dx) > 40) slide(fig, dx < 0 ? 1 : -1);
-    });
 
+  var AV = null; // the viewer, built on first open
+  function viewer() {
+    if (AV) return AV;
+    var el = document.createElement("div");
+    el.className = "album-viewer"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.hidden = true;
+    el.innerHTML = '<div class="av-top"><div><b class="av-title"></b> <span class="av-count" aria-live="polite"></span></div>' +
+      '<button type="button" class="av-close" aria-label="Close album">' + CLOSE + "</button></div>" +
+      '<div class="av-stage"><button type="button" class="av-nav prev" aria-label="Previous photo">' + CHEV + "</button>" +
+      '<img class="av-img" alt=""><button type="button" class="av-nav next" aria-label="Next photo">' + CHEV + "</button></div>" +
+      '<div class="av-thumbs" role="tablist" aria-label="All photos"></div>';
+    document.body.appendChild(el);
+    AV = { el: el, img: el.querySelector(".av-img"), count: el.querySelector(".av-count"), title: el.querySelector(".av-title"), thumbs: el.querySelector(".av-thumbs"), urls: [], i: 0, back: null };
+    el.addEventListener("click", function (ev) {
+      if (ev.target.closest(".av-close") || ev.target === el || ev.target.classList.contains("av-stage")) return closeAlbum();
+      if (ev.target.closest(".av-nav")) return go(ev.target.closest(".av-nav").classList.contains("next") ? AV.i + 1 : AV.i - 1);
+      var t = ev.target.closest("[data-av]"); if (t) go(+t.getAttribute("data-av"));
+    });
+    var x0 = null, stage = el.querySelector(".av-stage");
+    stage.addEventListener("touchstart", function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+    stage.addEventListener("touchend", function (ev) {
+      if (x0 === null) return; var dx = ev.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? AV.i + 1 : AV.i - 1);
+    });
+    return AV;
+  }
+  function go(i) {
+    var n = AV.urls.length; i = (i + n) % n; AV.i = i;
+    AV.img.classList.add("av-fade");
+    AV.img.onload = function () { AV.img.classList.remove("av-fade"); };
+    AV.img.src = AV.urls[i];
+    AV.img.alt = AV.title.textContent + ", photo " + (i + 1) + " of " + n;
+    AV.count.textContent = (i + 1) + " / " + n;
+    [].forEach.call(AV.thumbs.children, function (b, k) { b.classList.toggle("on", k === i); b.setAttribute("aria-selected", k === i); });
+    var on = AV.thumbs.children[i]; if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+    new Image().src = AV.urls[(i + 1) % n]; new Image().src = AV.urls[(i - 1 + n) % n]; // neighbours ready
+  }
+  function openAlbum(btn) {
+    var v = viewer();
+    v.urls = JSON.parse(btn.getAttribute("data-album")); v.back = btn;
+    v.title.textContent = btn.getAttribute("data-title");
+    v.el.setAttribute("aria-label", v.title.textContent);
+    v.thumbs.innerHTML = v.urls.map(function (u, k) { return '<button type="button" role="tab" data-av="' + k + '" aria-label="Photo ' + (k + 1) + '"><img src="' + u + '" alt="" loading="lazy"></button>'; }).join("");
+    v.el.hidden = false; document.documentElement.classList.add("av-lock");
+    go(0); v.el.querySelector(".av-close").focus();
+  }
+  function closeAlbum() {
+    if (!AV || AV.el.hidden) return;
+    AV.el.hidden = true; document.documentElement.classList.remove("av-lock");
+    if (AV.back) AV.back.focus();
+  }
+  function initAlbums() {
+    document.addEventListener("click", function (ev) { var b = ev.target.closest(".album-open"); if (b) openAlbum(b); });
+    document.addEventListener("keydown", function (ev) {
+      if (!AV || AV.el.hidden) return;
+      if (ev.key === "Escape") { ev.preventDefault(); closeAlbum(); }
+      else if (ev.key === "ArrowRight" || ev.key === "ArrowDown") { ev.preventDefault(); go(AV.i + 1); }
+      else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") { ev.preventDefault(); go(AV.i - 1); }
+      else if (ev.key === "Tab") { // keep focus inside the viewer
+        var f = AV.el.querySelectorAll("button"), first = f[0], last = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+      }
+    });
   }
 
   /* ---------- countdown ---------- */
@@ -295,7 +332,7 @@
   if (hub) renderHub(hub);
   renderHome();
   tickCountdowns();
-  initSliders();
+  initAlbums();
 
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-copy]"); if (!b) return;

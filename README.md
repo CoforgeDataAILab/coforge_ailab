@@ -43,6 +43,12 @@ Posts appear on the event page, on the Events hub and (latest 3) on the home pag
 Optional sections appear only if you fill them: `programme`, `competition`, `steps`, `faq`, `gallery`, `register`.
 Leave `start: ""` while the date is unknown; the page then shows "Coming soon".
 After the event, add photos to `gallery: [{ src: "assets/img/events/x.jpg", caption: "..." }]`.
+To turn a gallery card into an album, add a `photos` list. The card shows `src` as its cover with a photo count, and clicking it opens a full-screen viewer for every photo:
+
+```js
+{ src: "events/my-event/cover.jpg", caption: "Prize distribution",
+  photos: ["events/my-event/prize/01.jpg", "events/my-event/prize/02.jpg"] }
+```
 
 ## Things to swap in
 
